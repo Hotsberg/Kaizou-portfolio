@@ -148,6 +148,31 @@
     @media (max-width: 600px) {
       .status-pill { display: none; }
     }
+    .thumb-card img { cursor: zoom-in; }
+    .lightbox {
+      margin: auto;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      max-width: 94vw;
+      max-height: 92vh;
+      overflow: visible;
+    }
+    .lightbox::backdrop { background: rgba(2, 12, 11, 0.92); }
+    .lightbox img { display: block; width: min(94vw, 1280px, 150vh); height: auto; border-radius: 12px; cursor: zoom-out; }
+    .lightbox button {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      width: 44px;
+      height: 44px;
+      border: 0;
+      border-radius: 50%;
+      background: #f97316;
+      color: #05110e;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -227,5 +252,24 @@
     </footer>
 
   </div>
+  <dialog class="lightbox" aria-label="Enlarged thumbnail">
+    <button type="button" aria-label="Close">&times;</button>
+    <img alt="">
+  </dialog>
+  <script>
+    const box = document.querySelector('.lightbox');
+    const big = box.querySelector('img');
+    document.querySelectorAll('.thumb-card img').forEach(img => {
+      img.tabIndex = 0;
+      img.setAttribute('role', 'button');
+      const open = () => { big.src = img.src; big.alt = img.alt; box.showModal(); };
+      img.addEventListener('click', open);
+      img.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+      });
+    });
+    // Any click closes it; Esc works automatically
+    box.addEventListener('click', () => box.close());
+  </script>
 </body>
 </html>
