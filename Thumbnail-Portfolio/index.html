@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kaizou | Gaming &amp; AI Thumbnail Designer</title>
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%2307110f'/%3E%3Ctext x='11' y='47' font-family='Arial,sans-serif' font-size='44' font-weight='bold' fill='white'%3EK%3Ctspan fill='%23ff7a1a'%3E.%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%231B4141'/%3E%3Ctext x='11' y='47' font-family='Arial,sans-serif' font-size='44' font-weight='bold' fill='%2396CAC6'%3EK%3Ctspan fill='%23EAA945'%3E.%3C/tspan%3E%3C/text%3E%3C/svg%3E">
 
   <meta name="description" content="Gaming and AI YouTube thumbnail concepts by Kaizou, with a focus on clear focal points and readable design.">
   <meta property="og:title" content="Kaizou | Gaming &amp; AI Thumbnail Designer">
@@ -18,13 +18,16 @@
 
   <style>
     :root {
-      --background: #07110f;
-      --surface: #0d1916;
-      --text: #f4f1e8;
-      --muted: #a9b8b2;
-      --line: #2a3833;
-      --accent: #ff7a1a;
-      --accent-hover: #ff9147;
+      --main: #48ada4;
+      --accent: #eaa945;
+      --light: #96cac6;
+      --dark: #1b4141;
+      --background: var(--dark);
+      --surface: var(--dark);
+      --text: var(--light);
+      --muted: rgba(150, 202, 198, 0.88);
+      --line: rgba(150, 202, 198, 0.25);
+      --accent-hover: #f0bb67;
     }
 
     * {
@@ -121,7 +124,7 @@
       border: 1px solid var(--accent);
       border-radius: 5px;
       background: var(--accent);
-      color: #17100a;
+      color: var(--dark);
       font-weight: 700;
       font-size: 0.88rem;
       line-height: 1.4;
@@ -141,7 +144,7 @@
     .btn-outline {
       background: transparent;
       color: var(--text);
-      border-color: #61716b;
+      border-color: rgba(150, 202, 198, 0.5);
     }
 
     .btn-outline:hover {
@@ -180,6 +183,11 @@
       font-size: clamp(2.8rem, 5.2vw, 4.6rem);
       line-height: 1.04;
       letter-spacing: -0.055em;
+    }
+
+    .hero h1 span {
+      display: block;
+      color: var(--main);
     }
 
     .hero-intro {
@@ -237,7 +245,7 @@
 
     .image-button:hover {
       transform: translateY(-3px);
-      border-color: var(--accent);
+      border-color: var(--main);
     }
 
     .image-button img {
@@ -333,7 +341,22 @@
     }
 
     .about {
-      border-top: 1px solid var(--line);
+      padding: 64px 48px;
+      background: var(--light);
+      color: var(--dark);
+    }
+
+    .about .section-label {
+      color: var(--dark);
+    }
+
+    .about .section-label::after {
+      content: '';
+      display: block;
+      width: 48px;
+      height: 3px;
+      margin-top: 12px;
+      background: var(--accent);
     }
 
     .about-grid {
@@ -349,11 +372,11 @@
     .about-copy > p {
       max-width: 500px;
       margin-top: 16px;
-      color: var(--muted);
+      color: var(--dark);
     }
 
     .about-copy .about-lead {
-      color: var(--text);
+      color: var(--dark);
       font-size: 1.06rem;
     }
 
@@ -366,16 +389,16 @@
       grid-template-columns: 44px 1fr;
       gap: 18px;
       padding: 24px 0;
-      border-top: 1px solid var(--line);
+      border-top: 1px solid rgba(27, 65, 65, 0.25);
     }
 
     .process li:last-child {
-      border-bottom: 1px solid var(--line);
+      border-bottom: 1px solid rgba(27, 65, 65, 0.25);
     }
 
     .process-number {
       padding-top: 2px;
-      color: var(--accent);
+      color: var(--dark);
       font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
       font-size: 0.78rem;
     }
@@ -386,7 +409,7 @@
     }
 
     .process p {
-      color: var(--muted);
+      color: var(--dark);
       font-size: 0.92rem;
     }
 
@@ -462,7 +485,7 @@
     }
 
     .lightbox::backdrop {
-      background: rgba(2, 12, 11, 0.94);
+      background: rgba(27, 65, 65, 0.94);
     }
 
     .lightbox img {
@@ -482,7 +505,7 @@
       border: 0;
       border-radius: 5px;
       background: var(--accent);
-      color: #17100a;
+      color: var(--dark);
       font-size: 1.5rem;
       cursor: pointer;
     }
@@ -583,6 +606,10 @@
         padding: 64px 0;
       }
 
+      .about {
+        padding: 48px 20px;
+      }
+
       .section-head {
         gap: 20px;
       }
@@ -659,7 +686,8 @@
           <p class="eyebrow">Kaizou / YouTube thumbnail designer</p>
 
           <h1 id="hero-title">
-            Gaming &amp; AI thumbnails with one clear focal point.
+            Gaming &amp; AI thumbnails with
+            <span>one clear focal point.</span>
           </h1>
 
           <p class="hero-intro">
